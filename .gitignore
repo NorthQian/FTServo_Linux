@@ -1,0 +1,27 @@
+# CMake 构建产物
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# 编译生成的目标文件与库
+*.o
+*.a
+*.so
+*.so.*
+*.d
+
+# examples 下与源码目录同名的可执行文件
+examples/*/*/Ping
+examples/*/*/WritePos
+examples/*/*/WriteSpe
+examples/*/*/WritePWM
+examples/*/*/FeedBack
+examples/*/*/Broadcast
+examples/*/*/RegWritePos
+examples/*/*/SyncWritePos
+examples/*/*/SyncRead
+examples/*/*/ProgramEprom
+examples/*/*/CalibrationOfs

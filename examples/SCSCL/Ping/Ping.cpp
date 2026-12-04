@@ -1,11 +1,15 @@
 /*
-Ping指令测试,测试总线上相应ID舵机是否就绪,广播指令只适用于总线只有一个舵机情况
+Ping指令测试:依次对总线上 ID 0~80 的舵机发送Ping指令,检测哪些舵机在线
+广播指令只适用于总线只有一个舵机情况
 */
 
 #include <iostream>
 #include "SCServo.h"
 
 SCSCL sc;
+
+#define ID_MIN 0
+#define ID_MAX 80
 
 int main(int argc, char **argv)
 {
@@ -18,12 +22,15 @@ int main(int argc, char **argv)
         std::cout<<"Failed to init scscl motor!"<<std::endl;
         return 0;
     }
-	int ID = sc.Ping(1);
-	if(ID!=-1){
-		std::cout<<"ID:"<<ID<<std::endl;
-	}else{
-		std::cout<<"Ping servo ID error!"<<std::endl;
+	int found = 0;
+	for(int id=ID_MIN; id<=ID_MAX; id++){
+		int ret = sc.Ping(id);
+		if(ret!=-1){
+			std::cout<<"ID:"<<ret<<" OK"<<std::endl;
+			found++;
+		}
 	}
+	std::cout<<"ID "<<ID_MIN<<"~"<<ID_MAX<<" total found: "<<found<<std::endl;
 	sc.end();
 	return 1;
 }
